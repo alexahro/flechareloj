@@ -99,11 +99,11 @@ public class NavView extends View implements SensorEventListener {
         for (int i = 0; i < 6; i++) {
             if (btn[i].contains(x, y)) {
                 switch (i) {
-                    case 0: setRotation(rotation + 90); break;
-                    case 1: setRotation(rotation - 15); break;
-                    case 2: setRotation(rotation + 15); break;
+                    case 0: aplicarRotacion(rotation + 90); break;
+                    case 1: aplicarRotacion(rotation - 15); break;
+                    case 2: aplicarRotacion(rotation + 15); break;
                     case 3: startCalibration(); break;
-                    case 4: setRotation(0); break;
+                    case 4: aplicarRotacion(0); break;
                     case 5: menuOpen = false; break;
                 }
                 buzz(new long[]{0, 25});
@@ -112,7 +112,7 @@ public class NavView extends View implements SensorEventListener {
         }
     }
 
-    private void setRotation(float r) {
+    private void aplicarRotacion(float r) {
         rotation = ((r + 180f) % 360f + 360f) % 360f - 180f;
         prefs.edit().putFloat("rotation", rotation).apply();
     }
@@ -153,7 +153,7 @@ public class NavView extends View implements SensorEventListener {
             } else {
                 // (ax, ay) = "arriba del mundo" en ejes de pantalla.
                 // Se gira el dibujo para que su "arriba" coincida.
-                setRotation((float) Math.toDegrees(Math.atan2(ax, ay)));
+                aplicarRotacion((float) Math.toDegrees(Math.atan2(ax, ay)));
                 showMsg("Listo");
                 buzz(new long[]{0, 300});
             }
